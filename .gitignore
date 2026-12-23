@@ -1,0 +1,6 @@
+/target
+__pycache__/
+/generated
+
+# written by the commands
+/results/

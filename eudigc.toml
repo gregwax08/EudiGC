@@ -1,0 +1,26 @@
+# The sizes of the prototype. To try another scenario, change [real] (SCENARIOS.md explains which number does what).
+
+[default]
+# the configuration of `run` without options: the final protocol of the thesis (7.1) with the indexed tree
+presentation = "batch"        # direct | batch
+revocation = "indexedtree"    # statuslist | accumulator | validtree | sparsetree | indexedtree
+
+[real]
+# `--real` and `table`: the scenario of the thesis (chapter 8)
+credentials = 80_000_000      # issued credentials
+revoked_share = 0.01          # share of them that is revoked (0.01 = 1 %)
+curve = "P-256"
+handle_bits = 32              # length of a revocation handle = depth of the sparse tree
+rsa_bits = 3072               # modulus of the RSA accumulator
+
+[fast]
+# `test` and everything without --real: small enough that every circuit compiles in seconds
+credentials = 1000
+revoked_share = 0.01
+curve = "toy32"               # a 32-bit test curve, the same code path as P-256
+handle_bits = 16
+rsa_bits = 32
+e_bits = 16                   # length of the accumulator primes
+
+[machine]
+max_ram_share = 0.6           # compile a circuit only if its estimated RAM is below this share of the free RAM

@@ -1,0 +1,17 @@
+[package]
+name = "eudi-gc"
+version = "0.1.0"
+edition = "2024"
+
+# The runner of EudiGC (src/main.rs): it compiles a Garble program with garble_lang and
+#   - it counts AND, XOR and NOT gates (not only AND)
+#   - --garble: garbles and evaluates the circuit for real (privacy-free garbling for JKO13, fixed-key AES), both
+#     parties in one process
+#   - it prints its own peak memory at the end
+[dependencies]
+garble_lang = "0.6.1"
+aes = "0.8"
+rand = "0.8"
+
+[profile.release]
+debug = false
