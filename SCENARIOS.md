@@ -11,9 +11,9 @@ revoked_share = 0.1           # share of them that is revoked: 0.1 = 10 %, 0.01 
 
 Then run one of these:
 
-    py -3.12 py/eudigc.py run --real              the final protocol
-    py -3.12 py/eudigc.py block batch --real      one block
-    py -3.12 py/eudigc.py table                   everything
+    py py/eudigc.py run --real              the final protocol
+    py py/eudigc.py block batch --real      one block
+    py py/eudigc.py table                   everything
 
 `table` writes a file per scenario, for example `results/scenario_100M_10pct.md`, so scenarios don't overwrite each
 other. `test`, and `run` and `block` without `--real`, don't use these numbers.

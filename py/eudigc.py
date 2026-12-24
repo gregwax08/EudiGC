@@ -1,11 +1,11 @@
 # EudiGC command line: the age check of an EUDI Wallet credential in a garbled circuit (thesis chapters 5-8).
 # Run from the project root
 #
-#   py -3.12 py/eudigc.py test                                                  all tests
-#   py -3.12 py/eudigc.py run [--presentation P] [--revocation R] [--real]      the whole protocol
-#   py -3.12 py/eudigc.py run --real --no-device                                three checks as one real-size circuit
-#   py -3.12 py/eudigc.py block <name> [--real]                                 one block alone
-#   py -3.12 py/eudigc.py table                                                 every number of the thesis -> results/
+#   py py/eudigc.py test                                                  all tests
+#   py py/eudigc.py run [--presentation P] [--revocation R] [--real]      the whole protocol
+#   py py/eudigc.py run --real --no-device                                three checks as one real-size circuit
+#   py py/eudigc.py block <name> [--real]                                 one block alone
+#   py py/eudigc.py table                                                 every number of the thesis -> results/
 #
 # Without --real the sizes are small ([fast] in eudigc.toml) and everything is compiled and run. --real uses the
 # scenario in [real]; blocks that don't fit into the RAM are counted instead.

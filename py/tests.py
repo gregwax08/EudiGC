@@ -1,4 +1,4 @@
-# The test harness: py -3.12 py/eudigc.py test [--only unit|blocks|negative|protocol|<block>]
+# The test harness: py py/eudigc.py test [--only unit|blocks|negative|protocol|<block>]
 #
 # 1. unit tests of the Python side (SHA-256, curves, ECDSA, advice)
 # 2. every block alone, with all test wallets (py/world.py): the circuit must give exactly the Python reference, the
