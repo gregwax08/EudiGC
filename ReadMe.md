@@ -18,18 +18,18 @@ Needs Rust 1.85 or newer, Python 3.11 or newer (no packages), and about 2.5 GB o
 
     cargo build --release
 
-On Linux, write `python3` instead of `py -3.12` below.
+On Linux, write `python3` instead of the `py` at the start of the commands below.
 
 ## Commands
 
-    py -3.12 py/eudigc.py test            all tests (about 10 minutes)
-    py -3.12 py/eudigc.py run             the whole protocol as one circuit, at small test sizes
-    py -3.12 py/eudigc.py run --real      the blocks of the protocol at the size of the thesis, one by one, and their sum (about 3 minutes)
-    py -3.12 py/eudigc.py run --real --no-device
-                                          the checks except the device binding as one circuit at the size of the
-                                          thesis, compared with the sum of its blocks (about 3 minutes)
-    py -3.12 py/eudigc.py block <name>    one block alone (also with --real)
-    py -3.12 py/eudigc.py table           every number of the thesis, written to results/ (about 10 minutes)
+    py py/eudigc.py test            all tests (about 10 minutes)
+    py py/eudigc.py run             the whole protocol as one circuit, at small test sizes
+    py py/eudigc.py run --real      the blocks of the protocol at the size of the thesis, one by one, and their sum (about 3 minutes)
+    py py/eudigc.py run --real --no-device
+                                    the checks except the device binding as one circuit at the size of the
+                                    thesis, compared with the sum of its blocks (about 3 minutes)
+    py py/eudigc.py block <name>    one block alone (also with --real)
+    py py/eudigc.py table           every number of the thesis, written to results/ (about 10 minutes)
 
 `run` takes `--presentation` and `--revocation` for the other configurations, `--help` lists the blocks. Run one command
 at a time. `test --only unit` (or `blocks`, `negative`, `protocol`) runs one group of the tests. For other numbers of credentials or revocations see [SCENARIOS.md](SCENARIOS.md).

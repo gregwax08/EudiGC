@@ -86,8 +86,14 @@ def input_bits(blocks):
 
 def communication(and_gates, wallet_bits):
     # the bytes of one presentation with JKO13 (thesis 8.4): 16 per AND gate, one oblivious transfer per wallet input
-    # bit (48 bytes + 1 bit for the check against a malicious wallet), 20,616 for the base transfers and the check
-    return 16 * and_gates + 48 * wallet_bits + wallet_bits / 8 + 20_616
+    # bit (48 bytes), 22,672 for the base transfers and the consistency check of the OT extension with the security
+    # parameter s = 128 bits. The wallet derives the challenges of the check from a hash of its own messages
+    # (Fiat-Shamir; Masny and Rindal 2019, p. 26), so the relying party sends no challenges. The constant is the sum of
+    #   18,560 = 128 base transfers x 145 bytes (Masny and Rindal 2019, p. 25)
+    #    2,048 = s extra transfers x 16 bytes
+    #    2,064 = the wallet's answer, 129 values of s bits
+    #            (Keller, Orsini and Scholl 2015, ePrint 2015/546, Fig. 10, p. 16)
+    return 16 * and_gates + 48 * wallet_bits + 22_672
 
 
 # --- rows ----------------------------------------------------------------------------------------------------------
@@ -238,7 +244,7 @@ def write_scenario(params, rows, configs):
     lines += ["", "## The whole protocol (thesis 8.3 and 8.4)\n",
               "Age + presentation + revocation + device binding: the sum of the blocks above + 3 AND gates that combine "
               "the checks. With the direct solution, minus the hashing that its two blocks share. Communication = "
-              "16 A + 48 h + h/8 + 20,616 bytes for A AND gates and h wallet input bits.\n",
+              "16 A + 48 h + 22,672 bytes for A AND gates and h wallet input bits.\n",
               "| configuration | AND gates | wallet input bits | garbled circuit | communication | at 100 Mbit/s |",
               "|---|--:|--:|--:|--:|--:|"]
     for r in configs:
